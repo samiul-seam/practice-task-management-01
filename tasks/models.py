@@ -8,7 +8,6 @@ class Employee(models.Model):
     def __str__(self):
         return self.name
 
-
 class Task(models.Model):
     STATUS_CHOICES = [
         ('PENDING', 'Pending'),

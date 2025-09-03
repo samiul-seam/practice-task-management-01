@@ -11,12 +11,10 @@ class TaskForm(forms.Form):
         widget=forms.CheckboxSelectMultiple, choices=[], label='Assigned To')
 
     def __init__(self, *args, **kwargs):
-        # print(args, kwargs)
         employees = kwargs.pop("employees", [])
         super().__init__(*args, **kwargs)
         self.fields['assigned_to'].choices = [
             (emp.id, emp.name) for emp in employees]
-
  
 class StyledFormMixin:
     """ Mixing to apply style to form field"""

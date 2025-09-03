@@ -25,7 +25,7 @@
         <h1 class="text-2xl font-semibold">Dashboard</h1>
         <div class="flex items-center gap-4">
           <button class="p-2 rounded-full hover:bg-gray-100 relative">
-            <svg
+            <svg 
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
@@ -167,7 +167,7 @@
             </div>
           </div>
         </a>
-
+ 
         </div>
         <div>
           {% if messages %}
@@ -176,6 +176,7 @@
               {% endfor %}
           {% endif %}
       </div>
+      
         {% block tasks %}
         
         {% endblock tasks %}
@@ -183,4 +184,5 @@
       </main>
     </div>
   </body>
+
 </html>
