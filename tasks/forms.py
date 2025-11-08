@@ -2,6 +2,8 @@ from django import forms
 from tasks.models import Task, TaskDetail
 
 # Django Form
+
+
 class TaskForm(forms.Form):
     title = forms.CharField(max_length=250, label="Task Title")
     description = forms.CharField(
@@ -11,11 +13,13 @@ class TaskForm(forms.Form):
         widget=forms.CheckboxSelectMultiple, choices=[], label='Assigned To')
 
     def __init__(self, *args, **kwargs):
+        # print(args, kwargs)
         employees = kwargs.pop("employees", [])
         super().__init__(*args, **kwargs)
         self.fields['assigned_to'].choices = [
             (emp.id, emp.name) for emp in employees]
- 
+
+
 class StyledFormMixin:
     """ Mixing to apply style to form field"""
 
@@ -39,23 +43,25 @@ class StyledFormMixin:
                     'rows': 5
                 })
             elif isinstance(field.widget, forms.SelectDateWidget):
-                print("Inside Date")
+                # print("Inside Date")
                 field.widget.attrs.update({
                     "class": "border-2 border-gray-300 p-3 rounded-lg shadow-sm focus:outline-none focus:border-rose-500 focus:ring-rose-500"
                 })
             elif isinstance(field.widget, forms.CheckboxSelectMultiple):
-                print("Inside checkbox")
+                # print("Inside checkbox")
                 field.widget.attrs.update({
                     'class': "space-y-2"
                 })
             else:
-                print("Inside else")
+                # print("Inside else")
                 field.widget.attrs.update({
                     'class': self.default_classes
                 })
 
 
 # Django Model Form
+
+
 class TaskModelForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = Task
@@ -69,4 +75,4 @@ class TaskModelForm(StyledFormMixin, forms.ModelForm):
 class TaskDetailModelForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = TaskDetail
-        fields = ['priority', 'notes']
+        fields = ['priority', 'notes', 'asset']
