@@ -12,7 +12,8 @@ class Task(models.Model):
     project = models.ForeignKey(
         "Project",
         on_delete=models.CASCADE,
-        default=1
+        null=True,
+        blank=True
     )
     # assigned_to = models.ManyToManyField(Employee, related_name='tasks')
     assigned_to = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='tasks')
